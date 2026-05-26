@@ -1,0 +1,30 @@
+# Per-page snapshot timestamps used in mirror/
+# Format: <path>  <wayback timestamp YYYYMMDDhhmmss>
+
+FAQ.html                          20240415080900
+changes.html                      20230208110926
+contact.html                      20240529160904
+documentation.html                20230208103336
+downloads.html                    20230208093817
+favicon.ico                       20240512234341
+images/GBBopen-layers.gif         20240512234345
+images/GBBopen-logo.png           20240512234347
+images/MadewithLisp-small.png     20161129042448
+images/MadewithLisp.png           20161129035212
+images/Node3-sm.jpg               20131222050543
+images/franz_logo.png             20161129055419
+images/ixologo.png                20161129072148
+images/liftoff.jpg                20160622090938
+images/lispworks.png              20161129041259
+images/rss-tiny.png               20230912080644
+images/smaller-GBBopen-logo.png   20161129054853
+images/tacmet-at-dropzone.jpg     20160411180515
+index.html                        20240529144458
+overview.html                     20240415103734
+ports.html                        20240529150854
+practices.html                    20240415094929
+status.html                       20240529135300
+stories.html                      20230208100956
+styles/gbbopen.css                20240512234344
+support.html                      20240424031214
+thanks.html                       20240415104023

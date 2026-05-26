@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coding Advice</title>
+<meta name="OWNER" content="webmaster@GBBopen.org"/>
+<meta name="AUTHOR" content="webmaster@GBBopen.org"/>
+<meta name="ROBOTS" content="index,follow"/>
+<meta name="KEYWORDS" content="Coding recommendations, common mistakes, best practices, gotchas, Common Lisp implementations, GBBopen.org">
+<meta name="DESCRIPTION" content="Coding practices to avoid when using Common Lisp and GBBopen."/>
+<!--[if lt IE 9]> <script src="scripts/html5.js"></script> <![endif]-->
+<link rel="stylesheet" href="styles/gbbopen.css" type="text/css">
+<link rel="SHORTCUT ICON" href="favicon.ico">
+
+</head>
+
+<body>
+<div role="region" aria-label="Archive notice" data-gbbopen-archive-banner="1" style="background:#fff3cd; border-bottom:2px solid #ffc107; color:#856404; padding:0.85em 1.2em; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; line-height:1.5; text-align:left;">
+<strong>Community archive.</strong>
+This is a preserved copy of <code>gbbopen.org</code> reconstructed from
+Internet Archive snapshots. The live site went offline between May 2024
+and early 2026. Original project by <a href="https://dancorkill.com/" style="color:#856404;">Dan Corkill</a>; content is Apache 2.0 per the GBBopen project license.
+See the <a href="https://github.com/KevinGriffin-new/gbbopen-archive" style="color:#856404;">archive repository</a> for provenance details and a per-page snapshot date manifest.
+</div>
+
+
+<nav>
+<ul>
+  <li><a href="index.html">Home</a>
+  <li><a href="overview.html">About GBBopen</a>
+  <ul>
+    <li><a href="FAQ.html">FAQ</a>
+    <li><a href="http://gbbopen.org/svn/GBBopen/trunk/LICENSE">License</a>
+    <li><a href="status.html">Development status</a>
+    <li><a href="stories.html">Application stories</a>
+    <li><a href="changes.html">Differences from GBB</a>
+  </ul>
+  <li><a href="downloads.html">Downloads</a>
+  <ul>
+    <li><a href="ports.html">Ports</a>
+  </ul>
+  <li><a href="documentation.html">Documentation</a> 
+  <li><a href="support.html">Training &amp; Support</a>
+  <ul>
+    <li><a href="practices.html">Coding advice</a>
+  </ul>
+  <li><a href="contact.html">Contact</a>
+  <ul>
+    <li><a href="thanks.html">Acknowledgments</a>
+  </ul>
+</ul>
+</nav>
+
+
+<img style="float:right; padding-left: 10px" src="images/smaller-GBBopen-logo.png">
+
+<article>
+
+<header>
+<h1>Coding Advice</h1>
+</header>
+
+<p>Common Lisp and GBBopen offer substantial flexibility when it comes to
+coding style and coding approaches.  We've seen code examples that are
+inefficient, fragile, and sometimes errors waiting to happen.  We present some
+of these below:</p>
+<ul style="margin-top: -12px; margin-bottom: 4px">
+<li><a href="#ListLength">Length and lists</a>
+<li><a href="#GeneratingSymbols">Integer division</a>
+<li><a href="#Round">Using <code>ceiling</code>, <code>floor</code>,
+  <code>round</code>, and <code>truncate</code></a>
+<li><a href="#DeclaredNumerics">Declared numerics</a>
+<li><a href="#GeneratingSymbols">Generating symbols</a>
+</ul>
+
+<h3>Code examples</h3>
+<ul style="padding-left: 2.5ex; margin-top: -12px">
+
+<!-- ---------------------------------------------------------------------------- -->
+
+<li id="ListLength"><span style="color: #0000AA;"><b>Length and lists</b></span>
+
+<p style="margin-top: 6px"> Determining the entire length of a list when it is
+  not needed is inefficient.  Here are some typical examples:
+
+  <pre style="color: #AA0000; margin-top: -12px; #margin-top: 2px; margin-bottom: -8px">
+  (zerop (length list))
+  (= (length list) 1)
+  (&gt;= (length list) 1)
+  </pre>
+
+Here are better versions:
+
+  <pre style="margin-top: 4px; margin-bottom: -8px">
+  (null list)
+  (and (consp list) (null (cdr list)))
+  (and (consp list) (consp (cdr list)))
+  </pre>
+
+<a href="hyperdoc/ref-tools-entities.html">GBBopen Tools</a>
+provides predicates that makes these tests even clearer:
+  
+  <pre style="color: #006600; margin-top: 4px; margin-bottom: -8px">
+  (null list)
+  (list-length-1-p list)
+  (list-length-2-p list)
+  (list-length&gt;1 list)  
+  (list-length&gt;2 list) 
+  (list-length&gt; n list) 
+</pre>
+</p>
+  
+<!-- ---------------------------------------------------------------------------- -->
+
+<li id="Division"><span style="color: #0000AA;"><b>Integer division</b></span>
+
+<p style="margin-top: 6px">Can I have your undivided attention?  Never use
+  division with integer values unless you <i>really</i> want the possibility
+  of creating a ratio.  Unbounded-precision arithmetic is a wonderful Common
+  Lisp capability, but most of the time it is not what is intended.  This is a
+  particularly inefficient example:
+
+  <pre style="color: #AA0000; margin-top: -12px; #margin-top: 2px; margin-bottom: -8px">
+  (float (/ a b))
+  </pre>
+
+Here is a better version:
+
+  <pre style="color: #006600; margin-top: 4px; margin-bottom: -8px">
+  (/$ (float a) (float b))
+  </pre>
+
+where <code>/$</code> is GBBopen Tool's <nobr><code>single-float</code></nobr>
+    <a href="hyperdoc/ref-declared-numerics.html">declared numeric</a>
+    operator for division.</p>
+
+<!-- ---------------------------------------------------------------------------- -->
+
+<li id="Round"><span style="color: #0000AA;"><b>Using <code>ceiling</code>,
+  <code>floor</code>, <code>round</code>, and <code>truncate</code></b></span>
+
+<p style="margin-top: 6px">First of all, remember that <code>ceiling</code>,
+  <code>floor</code>, <code>round</code>, and <code>truncate</code> can be
+  binary functions.  An inefficient example:
+
+  <pre style="color: #AA0000; margin-top: -12px; #margin-top: 2px; margin-bottom: -8px">
+  (round (/ a b))
+  </pre>
+
+Here is an improved version:
+
+  <pre style="margin-top: 4px; margin-bottom: -8px">
+  (round a b)
+  </pre>
+
+Note that the second value (the <i>remainder</i>) will be different in the
+  binary version (it will be <i>b</i> times the <i>remainder</i> value that is
+  returned in the inefficient example).
+
+Here is an even better version, using <a href="hyperdoc/ref-declared-numerics.html">declared
+   numerics</a>, when <i>a</i> and <i>b</i> are <code>fixnum</code> values:
+
+  <pre style="color: #006600; margin-top: 4px; margin-bottom: -8px">
+  (round&amp; a b)
+  </pre>
+
+or, if <i>a</i> and <i>b</i> can be floating-point values:
+  
+  <pre style="color: #006600; margin-top: 4px; margin-bottom: -8px">
+  (round$ (float a) (float b))
+  </pre>
+
+Second, select the <code>ceiling</code>, <code>floor</code>,
+<code>round</code>, and <code>truncate</code> function that is the most
+appropriate and specific for the situation.  For example, use
+<code>truncate</code> when its argument values will always be positive
+rather than <code>floor</code>.</p>
+
+<!-- ---------------------------------------------------------------------------- -->
+
+<li id="DeclaredNumerics"><span style="color: #0000AA;"><b>Use declared
+numerics</b></span>
+
+<p style="margin-top: 6px">Oh, have we mentioned using GBBopen Tool's
+   convenient <a href="hyperdoc/ref-declared-numerics.html">declared
+   numeric</a> operators enough yet?
+
+<!-- ---------------------------------------------------------------------------- -->
+
+<li id="GeneratingSymbols"><span style="color: #0000AA;"><b>Generating symbols</b></span>
+
+<p style="margin-top: 6px">The following is all too prevalent:
+
+  <pre style="color: #AA0000; margin-top: -12px;  #margin-top: 2px; margin-bottom: -8px">
+  (intern (format nil "~a-~a" object-name slot-name))
+  </pre>
+
+First, don't use <code>intern</code> without an explicit package specifier
+(unless you are <i>really</i>, <i>really,</i> certain what the current package
+will be when <code>intern</code> is executed&mdash;and then still use an
+explicit specifier!). The sole exception to specifying the package with
+<code>intern</code> is in a definitional situation where the user is assumed
+to be using the defining form in the desired package.</p>
+
+<p>Second, avoid the <code>(format&nbsp;nil&nbsp;</code>&hellip;<code>)</code>
+idiom; it depends on the value of <nobr><code>*print-case*</code></nobr> being
+<code>:upcase</code> when using a Common Lisp in standard (ANSI) case mode.
+Many of us prefer not to have Common Lisp &ldquo;shout&rdquo; at us and set
+<nobr><code>*print-case*</code></nobr> to <code>:downcase</code>, breaking the
+above example.</p>
+
+<p>Here is a much better version:
+
+  <pre style="color: #006600; margin-top: -12px; #margin-top: 2px; margin-bottom: -8px">
+  (intern (concatenate 'string
+             (symbol-name object-name)
+             "-"
+             (symbol-name slot-name))
+           (load-time-value (find-package ':my-package)))
+  </pre>
+  
+assuming that both <code>object-name</code> and <code>slot-name</code> are
+symbols.  This version is faster computationally on most Common Lisps,
+allocates less, is insensitive to the value of <code>*print-case*</code>, and
+handles so-called &ldquo;modern&rdquo; case mode.  If the additional typing
+bothers you, define a concatenating symbol-generator function to hide the
+details!</p>
+
+<p style="margin-top: 6px">Here's another example of symbol-building poor practice:
+
+  <pre style="color: #AA0000; margin-top: -12px;  #margin-top: 2px; margin-bottom: -8px">
+  (intern (format nil "MY-MANIPULATOR-OF-~a" symbol))
+  </pre>
+
+<p>And the better version:
+
+  <pre style="color: #006600; margin-top: -12px; #margin-top: 2px; margin-bottom: -8px">
+  (intern (concatenate 'string
+             (load-time-value (symbol-name '#:MY-MANIPULATOR-OF-))
+             (symbol-name symbol))
+           (load-time-value (find-package ':my-package)))
+  </pre>
+
+
+<!-- ---------------------------------------------------------------------------- -->
+
+</ul>
+
+If you have some coding advice to share, please send a note to <a href="mailto:comments@GBBopen.org">comments@GBBopen.org</a>.
+
+
+</td></tr></tbody></table>
+
+<footer>
+Last updated: May 23, 2014
+</footer>
+</body>
+</html>

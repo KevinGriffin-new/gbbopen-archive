@@ -1,0 +1,12 @@
+# Raw waybackpack dump — the unprocessed source material. Re-creatable
+# by running ./mirror.sh; not part of the published archive.
+snapshots/
+
+# Python detritus
+__pycache__/
+*.pyc
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
