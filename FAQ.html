@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GBBopen FAQ</title>
+<meta name="OWNER" content="webmaster@GBBopen.org"/>
+<meta name="AUTHOR" content="webmaster@GBBopen.org"/>
+<meta name="ROBOTS" content="index,follow"/>
+<!--[if lt IE 9]> <script src="scripts/html5.js"></script> <![endif]-->
+<link rel="stylesheet" href="styles/gbbopen.css" type="text/css">
+<link rel="SHORTCUT ICON" href="favicon.ico">
+
+</head>
+
+<body>
+<div role="region" aria-label="Archive notice" data-gbbopen-archive-banner="1" style="background:#fff3cd; border-bottom:2px solid #ffc107; color:#856404; padding:0.85em 1.2em; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; line-height:1.5; text-align:left;">
+<strong>Community archive.</strong>
+This is a preserved copy of <code>gbbopen.org</code> reconstructed from
+Internet Archive snapshots. The live site went offline between May 2024
+and early 2026. Original project by <a href="https://dancorkill.com/" style="color:#856404;">Dan Corkill</a>; content is Apache 2.0 per the GBBopen project license.
+See the <a href="https://github.com/KevinGriffin-new/gbbopen-archive" style="color:#856404;">archive repository</a> for provenance details and a per-page snapshot date manifest.
+</div>
+
+
+<nav>
+<ul>
+  <li><a href="index.html">Home</a>
+  <li><a href="overview.html">About GBBopen</a>
+  <ul>
+    <li><a href="FAQ.html">FAQ</a>
+    <li><a href="http://gbbopen.org/svn/GBBopen/trunk/LICENSE">License</a>
+    <li><a href="status.html">Development status</a>
+    <li><a href="stories.html">Application stories</a>
+    <li><a href="changes.html">Differences from GBB</a>
+  </ul>
+  <li><a href="downloads.html">Downloads</a>
+  <ul>
+    <li><a href="ports.html">Ports</a>
+  </ul>
+  <li><a href="documentation.html">Documentation</a> 
+  <li><a href="support.html">Training &amp; Support</a>
+  <ul>
+    <li><a href="practices.html">Coding advice</a>
+  </ul>
+  <li><a href="contact.html">Contact</a>
+  <ul>
+    <li><a href="thanks.html">Acknowledgments</a>
+  </ul>
+</ul>
+</nav>
+
+
+<img style="float:right; padding-left: 10px" src="images/smaller-GBBopen-logo.png">
+
+<article>
+
+<header>
+<nobr><h1>Frequently Asked Questions</h1></nobr>
+</header>
+
+<p>Below are answers to the following frequently asked questions about GBBopen:</p>
+
+<ul style="margin-top: -12px; margin-bottom: 4px">
+
+<li><a href="#When">When will the next GBBopen version be released?</a>
+  
+<li><a href="#Language">What language is GBBopen written in?  On what systems
+will it run?</a>
+
+<li><a href="#Install">How do I install GBBopen?  How do I get started using
+it?</a>
+
+<li><a href="#NonBB">Can I make use of GBBopen if I'm not building a
+blackboard application?</a>
+  
+<li><a href="#Java">Is there something like GBBopen that is written in C, C++,
+or Java?</a>
+
+<li><a href="#GBB">Is GBBopen an open-source release of the GBB product?</a>
+  
+<li><a href="#SharedCode">How much of the GBB product code is in GBBopen?</a>
+  
+<li><a href="#LearningBB">Where can I learn more about blackboard systems?</a>
+
+<li><a href="#Outdated">Aren't blackboard systems outdated?</a>
+  
+<li><a href="#Contributing">How can I contribute to the GBBopen effort?</a>
+
+<li><a href="#UMass">How are the GBBopen Project and UMass related?</a>
+  
+</ul>
+
+If your questions aren't answered here, feel free to ask them directly at <a href="mailto:FAQ@GBBopen.org">FAQ@GBBopen.org</a>.</p>
+
+<h2>Frequently Asked Questions (with answers!)</h2>
+
+<ul style="padding-left: 2.5ex">
+
+<li id="When"><span style="color: #990000;">When will the next
+GBBopen version be released?</span>
+
+<p>GBBopen development continues on a regular basis, and GBBopen is being used
+in a variety of applications.  Lists of recently completed, underway, and
+pending implementation activities are maintained on our &ldquo;<a href="status.html">Development status</a>&rdquo; page.</p>
+
+<h4>A note about GBBopen version numbers</h4>
+
+<p>Improvements and additions to GBBopen become available through
+&ldquo;micro&rdquo; releases provided by source-code commits to the
+repository.  New features and capabilities are listed in the &ldquo;Changes
+since...&rdquo; section of the <a href="http://gbbopen.org/svn/GBBopen/trunk/CHANGES"><code>CHANGES</code></a>
+file and the <a href="hyperdoc/">GBBopen Reference Manual</a> is
+updated to reflect them.  In addition, an updated repository-snapshot archive
+is usually created (although occasionally a related set of commits are made in
+a batch before a new snapshot archive is generated).  We use micro releases to
+make improvements available as quickly as possible to GBBopen users.</p>
+
+<p>Changes that involve name changes, incompatibilities with the current
+GBBopen version, or significant changes to GBBopen's internal representations
+or techniques are made in a &ldquo;point release,&rdquo; in which the current
+GBBopen version number is incremented.  A point release is accompanied by an
+announcement, alerting all to its release and important changes.  Whenever
+possible, backward compatibility of name changes (and possibility
+functionality) is supported until the next point release.  If enough micro
+releases have been produced since the last point release, a new point release
+may be generated&mdash;even if no incompatibilities or major changes are
+involved.</p>
+
+<p>Major releases (where the integer part of the version number is
+incremented before it is required by successive point releases) is used
+to indicate the availability of significant new GBBopen components or
+capabilities.</p>
+  
+<a href="http://www.normal-null.de/lisp_logo.php"><img alt="" align="right" border="0" src="images/MadewithLisp-small.png"></a>
+
+<li id="Language"><span style="color: #990000;">What language is GBBopen
+written in?  On what systems will it run?</span>
+
+<p>GBBopen is written in Common Lisp and utilizes capabilities
+provided by the Common Lisp Object System Metaobject Protocol (<a href="http://www.alu.org/mop/">MOP</a>).  GBBopen is
+actively supported on the following open-source and commercial Common
+Lisp implementations:
+
+<ul style="margin-top: -12px; margin-bottom: 4px">
+
+<li><a href="http://franz.com/products/allegrocl/">Allegro Common Lisp</a>
+<li><a href="http://clisp.cons.org/">CLISP</a>
+<li><a href="http://trac.clozure.com/ccl">Clozure CL</a>
+<li><a href="http://www.cons.org/cmucl/">CMUCL</a>
+<li><a href="http://common-lisp.net/project/ecl/">ECL</a>
+<li><a href="http://www.lispworks.com/">Lispworks</a>
+<li><a href="http://sbcl.sourceforge.net/">SBCL</a>
+<li><a href="http://www.scieneer.com/scl/">Scieneer CL</a>
+</ul>
+
+A wide range of popular hardware and operating systems are
+covered by these Common Lisp implementations.</p>
+
+<li id="Install"><span style="color: #990000;">How do I install GBBopen?  How
+do I get started using it?</span>
+
+<p>The <a href="hypertutorial/">GBBopen Tutorial</a> will guide
+you through installation and some initial exercises using GBBopen.  The
+&ldquo;Starting GBBopen&rdquo; exercise in the Tutorial describes installation
+of Common Lisp and GBBopen.</p>
+
+<li id="NonBB"><span style="color: #990000;">Can I make use of GBBopen if I'm
+not building a blackboard application?</span>
+
+<p>Certainly!  There are many applications that make use of GBBopen's
+blackboard objects (unit instances) and proximity-based retrieval
+capabilities, link (bidirectional pointer) operations, and event
+functions&mdash;but without using a control shell.  By traditional definition,
+these applications are not &ldquo;blackboard applications,&rdquo; but they
+still use GBBopen's <code>:gbbopen-core</code> facilities to significant
+advantage.</p>
+
+<p>Several GBBopen modules have also become widely used:
+<ul style="margin-top: -12px; margin-bottom: 4px">
+
+  <li><a href="hyperdoc/ref-module-manager-entities.html">Module Manager Facility</a>
+  <li><a href="hyperdoc/ref-portable-thread-entities.html">Portable Threads</a>
+</ul>
+</p>
+
+<li id="Java"><span style="color: #990000;">Is there a version of GBBopen (or
+another blackboard-system framework) available that is written in C, C++, or
+Java?</span>
+
+<p>Work was done at Stanford University in the 1990s on a blackboard-system
+kernel library in C++ called <a href="http://www.ksl.stanford.edu/projects/BB1/bb1.html">BBK</a>.  There are
+a number of technical reasons why languages that cannot be extended seamlessly
+(such as C, C++, and Java) are ill-suited to hosting a blackboard-system
+implementation framework.  Although the GBB product had been written in Common
+Lisp, the strong popularity of Java at the time that the GBBopen Project began
+weighed heavily on our implementation-language decision. We spent several
+months exploring techniques that could be used to provide a GBB-like system in
+Java before launching the GBBopen effort in Common Lisp.  Since KSs can be
+written in any language (including C, C++, and Java), developers can (and
+sometimes do) use GBBopen/Common Lisp solely as a specification, trigger, and
+query language for composing blackboard applications from KSs written in other
+languages.</p>
+
+<p>One of the advantages of open source is that anyone is free to take the
+GBBopen design and code base and use it as a guide for implementing a
+blackboard framework in another language.  Anyone considering such a route
+will quickly discover the implementation complexities and usability
+considerations imposed by their choice of host language.</p>
+
+<li id="GBB"><span style="color: #990000;">Is GBBopen an open-source release
+of the GBB product?</span>
+
+<p>No, GBBopen is not &ldquo;open GBB.&rdquo; GBBopen is a completely
+new design and open-source implementation that builds on the
+experience gained with the UMass Generic Blackboard system and with
+the GBB product (see <a href="changes.html">list of differences</a>).
+In most cases, however, only minor effort will be required to migrate
+a GBB application to GBBopen.</p>
+
+<li id="SharedCode"><span style="color: #990000;">How much of the GBB product
+code is in GBBopen?</span>
+
+<p>None (see the previous question).</p>
+
+<li id="LearningBB"><span style="color: #990000;">Where can I learn more about
+blackboard systems?</span>
+
+<p>The <a href="bibli.html">annotated bibliography</a> presents a nice
+overview of the literature.</p>
+
+<li id="Outdated"><span style="color: #990000;">Aren't blackboard systems
+outdated by newer approaches, such as middleware technologies or multi-agent
+systems?</span>
+
+<p>The first blackboard-based applications were developed in the
+mid-1970s in conjunction with several ambitious and difficult AI
+applications. These applications demonstrated that blackboard systems
+provide an effective divide-and-conquer approach to the development
+and maintenance of large and complex software systems.  The advantages
+of using a blackboard-based approach have not been diminished by more
+&ldquo;modern&rdquo; technologies, and blackboard systems are an
+important area in the space of collaborating-entity approaches (see
+the <a href="http://dancorkill.com/pubs/ilc03.pdf">ILC'03
+paper</a> on this topic).</p>
+
+<li id="Contributing"><span style="color: #990000;">How can I contribute to
+the GBBopen effort?</span>
+
+<p>There are two avenues:
+
+<ol style="margin-top: -12px; margin-bottom: 4px">
+
+<li>as a <b>volunteer</b> performing programming, testing, documentation, and
+application-development activities
+
+<li>as a <b>sponsor</b>
+
+</ol>
+
+If you would like to become involved with the Project we want to hear from
+you!  From time to time, calls for important volunteer tasks are listed on our
+&ldquo;<a href="status.html">Development status</a>&rdquo; page, but there are
+<i>many</i> other needed tasks that we do not post.  Contact us at <a href="mailto:volunteer@GBBopen.org">volunteer@GBBopen.org</a> and let us know
+how you'd like to get involved.
+</p>
+
+<p><a href="thanks.html">Sponsors</a> provide equipment, software, and funding
+for the overall GBBopen Project or for specific development activities. To
+find out more about becoming a GBBopen Project sponsor, contact us at <a href="mailto:sponsor@GBBopen.org">sponsor@GBBopen.org</a>.</p>
+
+<li id="UMass"><span style="color: #990000;">How are the GBBopen Project and
+the University of Massachusetts Amherst related?</span>
+
+<p>GBBopen's linage is rooted in the Generic Blackboard System research that
+was performed at UMass in the 1980s.  That research was directed by Professor
+Daniel Corkill, and he now heads the GBBopen Project (a volunteer position).
+Dan works full-time at his &ldquo;regular&rdquo; job as a <a href="http://www.cs.umass.edu/~corkill">Senior Research Scientist</a> in the
+<a href="http://www.cs.umass.edu/">Department of Computer Science</a> at
+UMass, and he is the Associate Director of the Department's <a href="http://mas.cs.umass.edu/">Multi-Agent Systems Laboratory</a>.  GBBopen
+is used in some research efforts at UMass, but beyond that (and
+Dr. Corkill's volunteer efforts on behalf of the Project) the Project and
+UMass Amherst are fully independent.</p>
+
+</ul>
+
+If your questions weren't answered above, please send them to <a href="mailto:FAQ@GBBopen.org">FAQ@GBBopen.org</a>.
+
+</td></tr></tbody></table>
+</article>
+
+<footer>
+Last updated: January 22, 2015
+</footer>
+</body>
+</html>

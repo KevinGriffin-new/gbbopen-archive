@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About GBBopen</title>
+<meta name="OWNER" content="webmaster@GBBopen.org"/>
+<meta name="AUTHOR" content="webmaster@GBBopen.org"/>
+<meta name="ROBOTS" content="index,follow"/>
+<!--[if lt IE 9]> <script src="scripts/html5.js"></script> <![endif]-->
+<link rel="stylesheet" href="styles/gbbopen.css" type="text/css">
+<link rel="SHORTCUT ICON" href="favicon.ico">
+
+</head>
+
+<body>
+<div role="region" aria-label="Archive notice" data-gbbopen-archive-banner="1" style="background:#fff3cd; border-bottom:2px solid #ffc107; color:#856404; padding:0.85em 1.2em; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; line-height:1.5; text-align:left;">
+<strong>Community archive.</strong>
+This is a preserved copy of <code>gbbopen.org</code> reconstructed from
+Internet Archive snapshots. The live site went offline between May 2024
+and early 2026. Original project by <a href="https://dancorkill.com/" style="color:#856404;">Dan Corkill</a>; content is Apache 2.0 per the GBBopen project license.
+See the <a href="https://github.com/KevinGriffin-new/gbbopen-archive" style="color:#856404;">archive repository</a> for provenance details and a per-page snapshot date manifest.
+</div>
+
+
+<nav>
+<ul>
+  <li><a href="index.html">Home</a>
+  <li><a href="overview.html">About GBBopen</a>
+  <ul>
+    <li><a href="FAQ.html">FAQ</a>
+    <li><a href="http://gbbopen.org/svn/GBBopen/trunk/LICENSE">License</a>
+    <li><a href="status.html">Development status</a>
+    <li><a href="stories.html">Application stories</a>
+    <li><a href="changes.html">Differences from GBB</a>
+  </ul>
+  <li><a href="downloads.html">Downloads</a>
+  <ul>
+    <li><a href="ports.html">Ports</a>
+  </ul>
+  <li><a href="documentation.html">Documentation</a> 
+  <li><a href="support.html">Training &amp; Support</a>
+  <ul>
+    <li><a href="practices.html">Coding advice</a>
+  </ul>
+  <li><a href="contact.html">Contact</a>
+  <ul>
+    <li><a href="thanks.html">Acknowledgments</a>
+  </ul>
+</ul>
+</nav>
+
+
+<img style="float:right; padding-left: 10px" src="images/smaller-GBBopen-logo.png">
+
+<article>
+
+<header>
+<h1>About GBBopen</h1>
+</header>
+
+<p><img style="float:left; padding-right: 10px" src="images/GBBopen-logo.png">
+is a modern, high-performance, open source blackboard-system framework based
+on the concepts that were explored and refined in the UMass Generic Blackboard
+system and the commercial GBB product. It is not, however, a clone or updated
+version of either system. Instead, the knowledge and experience gained with
+these frameworks has been applied in GBBopen to create a new generation of
+blackboard-system capabilities and make them freely available to a wide
+audience.  GBBopen enables complex blackboard-system applications to be
+developed quickly and executed efficiently.</p>
+
+<p>GBBopen is structured for high-performance and scalability while
+maintaining flexibility and adaptability to changes in representation,
+knowledge-source (KS) components, and control strategies.  Multi-dimensional
+abstraction of the blackboard repository (&ldquo;spaces&rdquo;), blackboard
+objects, and proximity-based retrieval patterns is used to provide a
+semantically meaningful separation of repository indexing and retrieval
+mechanisms from KS and control code [<a href="http://dancorkill.com/pubs/countdown.pdf">Corkill88</a>].
+This unique separation allows storage and search strategies to change
+dynamically as well as to be adapted easily to a broad range of application
+areas.  GBBopen also provides highly efficient and extensible event primitives
+that form the foundation for fast, yet effective, opportunistic control
+reasoning.</p>
+
+<a href="http://www.normal-null.de/lisp_logo.php"><img alt="" align="right" border="0" src="images/MadewithLisp-small.png"></a>
+
+  <p>At the implementation level, GBBopen is designed as a smooth extension of
+Common Lisp, CLOS, and the Metaobject Protocol (<a href="http://www.alu.org/mop/">MOP</a>).  This provides all the advantages
+of a rich, dynamic, reflective, and extensible language to blackboard-system
+architects and component writers.  These capabilities are crucial in building
+complex blackboard-based applications where representations, KSs, and control
+mechanisms will change as an application is being developed and throughout its
+operational lifetime.</p>
+
+<!-- <p>GBBopen operates with most popular open-source and commercial
+Common Lisp implementations, including: Allegro Common Lisp, Clisp,
+Clozure Common Lisp, CMUCL, ECL, Lispworks, and SBCL. A wide
+range of hardware and operating systems are supported by these Common
+Lisp implementations. (As part of an AFRL resource-aware cognitive
+sensor networks effort, GBBopen is hosted on the tiny ARM-based
+&ldquo;PASTA&rdquo; (power-aware sensing, tracking, and analysis)
+microsensor platform developed by USC's Information Sciences Institute
+under the DARPA PASTA project.  The PASTA is the smallest known
+GBBopen host platform.)</p> -->
+
+<p>GBBopen has been used in substantial research and high-performance
+application settings, including: DARPA's COORDINATORS program; DND Canada's
+Innovative Naval Combat Management and Decision Support (INCOMMANDS) system;
+AFRL's resource-aware <a href="http://dancorkill.com/pubs/CNAS-ATSN07.pdf"> cognitive
+sensor network</a>; and the CIFAR real-time, multi-level, battlespace
+situation assessment system (U.S. Army).  GBBopen's predecessor, GBB, is the
+core of the RADARSAT-1 <a href="http://dancorkill.com/pubs/countdown.pdf">Mission Control
+System</a>, which has been operating continuously since the synthetic aperture
+radar (SAR) earth-observation satellite was launched in November 1995.</p>
+
+<p>As open source, GBBopen provides a number of important benefits:
+
+<ul style="margin-top: -12px; margin-bottom: 4px">
+  
+<li> A modular, open-source reference implementation of
+  blackboard-system infrastructure that serves as a basis for research
+  and development activities.
+  
+<li> Deployment of robust and high-quality software releases that
+  are validated through a process of widespread peer review.
+  
+<li> The availability of source code and the right to modify it
+  enable unlimited improvement and enhancement of the software.  It
+  also makes it possible to port the code to new hardware and
+  software, to adapt it to changing conditions, and to reach a
+  detailed understanding of how GBBopen works.  Source-code
+  availability also makes it much easier to isolate and fix bugs.
+  
+<li> The right to redistribute improvements and extensions to the
+  GBBopen source code encourages developments and enables them to be
+  shared by the user community.
+  
+<li> The right to use the GBBopen software, when combined with
+  redistribution rights, attracts users, volunteers, and sponsors.
+  This encourages further support and extension of the software.
+  
+<li> There is no single entity on which the future of the GBBopen
+  software depends. This is particularly important given the highly
+  specialized nature of blackboard-system software and the lack of
+  multiple implementations.  It is always possible for another group
+  to continue maintenance and improvement of the open-source GBBopen
+  software.
+  
+<li> Open-source software enables <i>forking</i>&mdash;the creation of
+  an alternative version when development is perceived as not moving
+  in the right direction or quickly enough to meet particular needs.
+  Although forking can be a disadvantage, it allows the concurrent
+  exploration of different approaches by different groups in the
+  development of complex software systems. The modular nature of
+  GBBopen is intended to encourage the creation of alternative and
+  additional GBBopen modules (&ldquo;module forks&rdquo;) for use in
+  research and experimentation.
+
+</ul>
+</p>
+
+</td></tr></tbody></table>
+</article>
+
+<footer>
+Last updated: August 22, 2012
+</footer>
+</body>
+</html>

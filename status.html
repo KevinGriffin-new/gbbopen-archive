@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Development Status</title>
+<meta name="OWNER" content="webmaster@GBBopen.org"/>
+<meta name="AUTHOR" content="webmaster@GBBopen.org"/>
+<meta name="ROBOTS" content="index,follow"/>
+<!--[if lt IE 9]> <script src="scripts/html5.js"></script> <![endif]-->
+<link rel="stylesheet" href="styles/gbbopen.css" type="text/css">
+<link rel="SHORTCUT ICON" href="favicon.ico">
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-13049072-1");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+
+</head>
+
+<body>
+<div role="region" aria-label="Archive notice" data-gbbopen-archive-banner="1" style="background:#fff3cd; border-bottom:2px solid #ffc107; color:#856404; padding:0.85em 1.2em; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; line-height:1.5; text-align:left;">
+<strong>Community archive.</strong>
+This is a preserved copy of <code>gbbopen.org</code> reconstructed from
+Internet Archive snapshots. The live site went offline between May 2024
+and early 2026. Original project by <a href="https://dancorkill.com/" style="color:#856404;">Dan Corkill</a>; content is Apache 2.0 per the GBBopen project license.
+See the <a href="https://github.com/KevinGriffin-new/gbbopen-archive" style="color:#856404;">archive repository</a> for provenance details and a per-page snapshot date manifest.
+</div>
+
+
+<nav>
+<ul>
+  <li><a href="index.html">Home</a>
+  <li><a href="overview.html">About GBBopen</a>
+  <ul>
+    <li><a href="FAQ.html">FAQ</a>
+    <li><a href="http://gbbopen.org/svn/GBBopen/trunk/LICENSE">License</a>
+    <li><a href="status.html">Development status</a>
+    <li><a href="stories.html">Application stories</a>
+    <li><a href="changes.html">Differences from GBB</a>
+  </ul>
+  <li><a href="downloads.html">Downloads</a>
+  <ul>
+    <li><a href="ports.html">Ports</a>
+  </ul>
+  <li><a href="documentation.html">Documentation</a> 
+  <li><a href="support.html">Training &amp; Support</a>
+  <ul>
+    <li><a href="practices.html">Coding advice</a>
+  </ul>
+  <li><a href="contact.html">Contact</a>
+  <ul>
+    <li><a href="thanks.html">Acknowledgments</a>
+  </ul>
+</ul>
+</nav>
+
+
+<img style="float:right; padding-left: 10px" src="images/smaller-GBBopen-logo.png">
+
+<article>
+
+<header>
+<nobr><h1>Development Status</h1></nobr>
+</header>
+
+<p>GBBopen development is ongoing.  GBBopen users are encouraged to update
+  their GBBopen sources frequently. Day-to-day development activities can be
+  followed on <a href="http://twitter.com/">twitter</a> (<nobr><a href="http://twitter.com/GBBopen"><code>http://twitter.com/GBBopen</code></a></nobr>)
+  or RSS (<nobr><a href="http://twitter.com/statuses/user_timeline/57292807.rss"><code>http://twitter.com/statuses/user_timeline/GBBopen.rss</code></a></nobr>).</p>
+
+<p>The following tasks are underway:
+
+<ul style="margin-top: -12px; margin-bottom: 4px">
+<li> journaling and network-streaming (nearly complete)
+<li> automatic unit-instance repositioning
+<li> Version 1.6 release
+</ul>
+<p>
+
+<p>Here is the current list of pending and potential activities:
+
+<ul style="margin-top: -12px; margin-bottom: 4px">
+<li> set-composite pattern matching (partially finished)
+<li> series-composite dimension values
+<li> series-composite pattern matching
+<li> sequence-composite dimension values
+<li> sequence-composite pattern matching
+<li> event function/printing propagation to new unit- and event-class 
+definitions
+<li> speed optimizations when using multiple storage strateges for the same
+unit-class instances on a space instance (improved multiple-storage-object
+selection stategy)
+<li> GBBopen graphics (blackboard-repository browser)
+<li> instance-specific event functions and KS triggers
+<li> nD uniform-bucket storage
+<li> pattern options
+<li> instance remapping
+<li> multi-dimensional sweep optimizations
+<li> quadtree/R-tree storage
+<li> non-uniform bucket storage
+</ul>
+</p>
+
+<h2>Volunteers Wanted</h2>
+
+<p>Contributors to GBBopen efforts are welcomed.  The following activities are
+especially sought (and appreciated):</p>
+
+<ul style="margin-top: -12px; margin-bottom: 4px">
+
+<!--
+<li> If you are interested in helping with a graphical
+blackboard-repository-browser client, contact us at <a
+href="mailto:volunteer@GBBopen.org">volunteer@GBBopen.org</a>.  The client
+need not be developed in Common Lisp (for example, it could be developed in
+Java).
+-->
+
+<li> If you would like to help in creating an extended test suite for GBBopen,
+let us know at <a href="mailto:volunteer@GBBopen.org">volunteer@GBBopen.org</a>.  Prior
+experience with Common Lisp unit testing is not required!
+
+</ul>
+
+<footer>
+Last updated: March 19, 2011
+</footer>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Differences from GBB</title>
+<meta name="OWNER" content="webmaster@GBBopen.org"/>
+<meta name="AUTHOR" content="webmaster@GBBopen.org"/>
+<meta name="ROBOTS" content="index,follow"/>
+<!--[if lt IE 9]> <script src="scripts/html5.js"></script> <![endif]-->
+<link rel="stylesheet" href="styles/gbbopen.css" type="text/css">
+<link rel="SHORTCUT ICON" href="favicon.ico">
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-13049072-1");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+
+</head>
+
+<body>
+<div role="region" aria-label="Archive notice" data-gbbopen-archive-banner="1" style="background:#fff3cd; border-bottom:2px solid #ffc107; color:#856404; padding:0.85em 1.2em; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; line-height:1.5; text-align:left;">
+<strong>Community archive.</strong>
+This is a preserved copy of <code>gbbopen.org</code> reconstructed from
+Internet Archive snapshots. The live site went offline between May 2024
+and early 2026. Original project by <a href="https://dancorkill.com/" style="color:#856404;">Dan Corkill</a>; content is Apache 2.0 per the GBBopen project license.
+See the <a href="https://github.com/KevinGriffin-new/gbbopen-archive" style="color:#856404;">archive repository</a> for provenance details and a per-page snapshot date manifest.
+</div>
+
+
+<nav>
+<ul>
+  <li><a href="index.html">Home</a>
+  <li><a href="overview.html">About GBBopen</a>
+  <ul>
+    <li><a href="FAQ.html">FAQ</a>
+    <li><a href="http://gbbopen.org/svn/GBBopen/trunk/LICENSE">License</a>
+    <li><a href="status.html">Development status</a>
+    <li><a href="stories.html">Application stories</a>
+    <li><a href="changes.html">Differences from GBB</a>
+  </ul>
+  <li><a href="downloads.html">Downloads</a>
+  <ul>
+    <li><a href="ports.html">Ports</a>
+  </ul>
+  <li><a href="documentation.html">Documentation</a> 
+  <li><a href="support.html">Training &amp; Support</a>
+  <ul>
+    <li><a href="practices.html">Coding advice</a>
+  </ul>
+  <li><a href="contact.html">Contact</a>
+  <ul>
+    <li><a href="thanks.html">Acknowledgments</a>
+  </ul>
+</ul>
+</nav>
+
+
+<img style="float:right; padding-left: 10px" src="images/smaller-GBBopen-logo.png">
+
+<article>
+
+<header>
+<nobr><h1>Differences from GBB</h1></nobr>
+</header>
+
+<p>GBBopen is a new design based on the concepts that were explored in
+the UMass Generic Blackboard system and the commercial GBB product. It
+is not an updated version of the GBB product.  Nevertheless, the
+non-graphical portion of most GBB applications can be migrated to
+GBBopen with minor effort.</p>
+
+<p>GBBopen design decisions and syntax that diverge from those made
+for GBB are surveyed below.  This list is <b>not</b> complete and new
+items may be added as the GBBopen Project moves forward.  Comments
+are welcomed at <a href="mailto:comments@GBBopen.org">comments@GBBopen.org</a>.</p>
+
+<ul style="font-family: Verdana, Ariel, Helvetica; color: #0000AA;">
+
+<li class="changes">Rename some entities, including:
+
+<table style="margin-left: 12pt; margin-top: 4pt; margin-bottom: 4pt" cellpadding="0" cellspacing="0">
+<thead style="font-size: small; font-family: Verdana, Ariel,
+Helvetica; color: #0000AA;">
+<tr><td><b>Original GBB Name</b></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><b>Corresponding GBBopen Name</b></td></tr></thead>
+<tbody style="font-size: small; font-family: Verdana, Ariel, Helvetica; color: #0000AA;">
+<tr><td>count-units-of-class</td><td></td><td>class-instances-count</td></tr>
+<tr><td>delete-unit</td><td></td><td>delete-instance</td></tr>
+<tr><td>describe-blackboard-database</td><td></td><td>describe-blackboard-repository</td></tr>
+<tr><td>get-unit</td><td></td><td>find-instance-by-name</td></tr>
+<tr><td>filter-units</td><td></td><td>filter-instances</td></tr>
+<tr><td>find-units</td><td></td><td>find-instances</td></tr>
+<tr><td>linkf!</td><td></td><td>link-setf</td></tr>
+<tr><td>make-unit</td><td></td><td>make-instance</td></tr>
+<tr><td>map-units-of-class</td><td></td><td>map-instances-of-class</td></tr>
+<tr><td> </td><td></td><td>do-instances-of-class</td></tr>
+<tr><td>map-units-on-space-instances</td><td></td><td>map-instances-on-space-instances</td></tr>
+<tr><td> </td><td></td><td>do-instances-on-space-instances</td></tr>
+<tr><td>unit-deleted-p</td><td></td><td>instance-deleted-p</td></tr>
+<tr><td>unit-dimension-value</td><td></td><td>instance-dimension-value</td></tr> 
+<tr><td>unit-name</td><td></td><td>instance-name-of</td></tr>
+<tr><td>unit-space-instance-paths</td><td></td><td>space-instances-of</td></tr>
+</table>
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>Renaming presents an opportunity to add more consistency and CLOS
+uniformity to GBBopen entity names.  Some of these entities have semantic
+differences from their GBB counterparts, so their use should also be reviewed
+during application migration.  Some system unit-class and event-class names
+have also been renamed (and others eliminated, see below), again for
+consistency.
+
+</td></tr><tr><td valign="top">Downside:</td> 
+
+<td>A hassle for migrating existing GBB applications to GBBopen. Experienced
+GBB users will have to learn the new names.
+
+</td></tr></table>
+
+<li class="changes">Change the default accessor-name generation from the traditional 
+&ldquo;GBB-style&rdquo; <nobr><code><i>class-name</i>.<i>slot-name</i></code></nobr> to
+<nobr><code><i>slot-name</i>-of</code>.</nobr>
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>The GBB-style <nobr><code><i>class-name</i>.<i>slot-name</i></code></nobr> accessor
+names were introduced in the UMass Generic Blackboard System, which predated
+CLOS and was structure based.  This naming convention was retained in GBB,
+primarily to keep the format of generated accessor names for structures and
+CLOS instances unified.
+
+<p>Embedding the originating class name in accessor functions exposes class
+inheritance throughout an application, which conflicts with the flexible
+nature of CLOS.  One solution is to simply use the slot name as the accessor
+name, but this strategy can lead to unanticipated name collisions with other
+functions in Common Lisp and applications.  The
+<nobr><code><i>slot-name</i>-of</code></nobr> accessor format avoids most name collisions
+(with the exception of <nobr><code>class-of</code></nobr> and <nobr><code>type-of</code>),</nobr> but it
+doesn't work well with some boolean-adjective slot names (such as
+<nobr><code>abstract</code>,</nobr> <nobr><code>alive</code>,</nobr> or <nobr><code>enabled</code>).</nobr>
+For these slots, excluding automatic accessor generation in favor of
+specifying
+<nobr><code><i>slot-name</i>-p</code></nobr> accessor names manually is recommended.
+
+</td></tr><tr><td valign="top">Downside:</td>
+
+<td>Slight potential for accessor-method overloading when using
+<nobr><code><i>slot-name</i>-of</code></nobr> accessor names.
+
+</td></tr></table>
+
+<li class="changes">Eliminate blackboard/space definitions and
+blackboard-database instantiation.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>Separation of space definition from instantiation in GBB presented
+a significant conceptual hurdle to new users.  Intended to simplify
+the instantiation of large, complex blackboard structures, the power
+of this separation was seldom needed.  A more direct make/delete
+approach is easily understood, with similarity to directory
+creation/deletion in a hierarchical file system serving as a guide.
+User-supplied functions can be developed and used when instantiation
+complexity requires mapping complex &ldquo;definitional&rdquo;
+specifications into appropriate calls to make-space-instance.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Minimal for most users.  
+
+</td></tr></table>
+
+<li class="changes">Space instances are unit instances.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>Numerous requests were made by GBB users to make space instances more like
+unit instances (with slots, links, etc.).  Making space instances a subclass
+of standard-unit accomplishes this, reduces implementation complexity by
+sharing code with &ldquo;regular&rdquo; unit instances, and allows spaces to
+be used and subclassed in highly creative ways.  Just as unit-instance classes
+have their own metaclass, standard-unit-class, space-instance classes have
+their own metaclass, space-instance-class, that is a subclass of the
+standard-unit-class metaclass.
+
+</td></tr><tr><td valign="top">Downside:</td>
+
+<td>Space instances lose their special status. Syntactic-sugar entities (such
+as, make-space-instance and delete-space-instance) help to provide an illusion
+of greater distinction from &ldquo;regular&rdquo; unit instances.
+
+<p>Mapping over the instances of all unit classes now includes space
+instances, which may surprise some users.  For example:
+<nobr><code>(map-instances-of-class #'delete-instance 't)</code></nobr>
+will delete all space instances as well as all unit instances.
+
+</td></tr></table>
+
+<li class="changes">In define-unit-class, use a one-argument function
+rather than GBB's evaluated path expression to compute the
+initial-space-instances for a newly created unit instance. Also,
+rename this class option as <nobr><code>:initial-space-instances</code>.</nobr>
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>GBB used an evaluated <code>:paths</code> expression to determine the
+initial space instances for a newly created unit instance.  Often, this was a
+constant value and the GBB <code>:paths</code> expression was simply a quoted
+path list.  Computed initial space instances based on slot values of the newly
+created unit instance required the unwieldy definition of path-variable
+bindings and a backquoted <code>:paths</code> expression.
+
+<p>In GBBopen, the <nobr><code>:initial-space-instances</code></nobr> value can be either
+one or more path literals or a one-argument function that is called with the
+newly created unit instance and must return zero or more space instances.  The
+separation of constant and computed mechanisms makes both situations more
+natural and efficient.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Minor syntactic change for most users.
+</td></tr></table>
+
+<li class="changes">Establish <nobr><code>:no-subclasses</code></nobr> as be the default
+for non-extended unit-class specifications (instead of
+<nobr><code>:plus-subclasses</code>).</nobr>
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>The default of <nobr><code>:plus-subclasses</code></nobr> causes extra work in find-instances
+and unit-instance-mapping operations when subclasses are traversed, can lead to
+surprises when using find-instance-by-name, and can encourage casual
+thinking of class relationships.  Requiring <nobr><code>:plus-subclasses</code></nobr> provides
+clear indication of when this extra search through subclasses is
+intended. Use of the <nobr><code>'t</code></nobr> specification remains as a convenient abbreviation for
+<nobr><code>'(standard-unit-instance :plus-subclasses)</code>,</nobr> which is where the use of
+<nobr><code>:plus-subclasses</code></nobr> occurs most often.
+
+<p>The same rationale holds for <nobr><code>:no-subevents</code></nobr> as the default for
+non-extended event-class specifications.  Again the <nobr><code>'t</code></nobr> specification
+remains as a convenient abbreviation for
+<nobr><code>'(standard-event-instance :plus-subevents)</code>,</nobr> which is where the
+use of <nobr><code>:plus-subevents</code></nobr> occurs most often.
+
+</td></tr><tr><td valign="top">Downside:</td>
+
+<td>Users may forget <nobr><code>:plus-subclasses</code></nobr> when specifying a class subtree
+for a space instance via <nobr><code>:unit-classes</code>,</nobr> a place of where
+<nobr><code>:plus-subclasses</code></nobr> is often intended.
+
+</td></tr></table>
+
+<li class="changes">Eliminate slot-initialization events.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>Initialization events for link and non-link slots were rarely used
+on their own. When changes to a specific slot were important, event
+functions were added for both the initialization and the update or
+link/unlink events for those slots.  In GBBopen, a
+nonlink-slot-update-event or link-event is signaled in place of GBB's
+slot/link-initialization events.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>It's now harder to have a slot-update event function ignore
+nonlink-slot-update-events and link-events that are signaled during
+instance creation.
+</td></tr></table>
+
+<li class="changes">Eliminate access (reader) events.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>These were part of the pre-CLOS UMass Generic Blackboard
+implementation and were provided to support on-demand computation of
+slot values.  They were rarely used, add <i>many</i> additional event
+signatures, and slot-access activities can can be done via CLOS
+methods if needed.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Minimal.
+</td></tr></table>
+
+<li class="changes">Dimension names are not internalized as keyword
+symbols. 
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>Very few users relied upon (or were even aware of) GBB's internal
+conversion of dimension names to keyword symbols.  Common Lisp package
+mechanisms (or simply using keyword names for dimensions) provide the
+same benefits explicitly, without relying on a hidden technique.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Minimal.
+</td></tr></table>
+
+<li class="changes"> Support unbounded intervals and dimension
+extents; for example: <nobr><code>(-infinity infinity)</code>.</nobr>
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>Although part of the original UMass Generic Blackboard system
+design, implementation of infinite (unbounded) dimension extents was
+postponed in the initial UMass release and never resurrected.
+Unbounded dimensions can be simulated with appropriately low/high
+bounds, but that approach is semantically ugly.  Including unbounded
+intervals in GBBopen required little additional implementation effort.
+
+</td></tr><tr><td valign="top">Downside:</td>
+
+<td>Some Common Lisp implementations require read-time evaluation
+<nobr>(<code>#.</code>)</nobr> to be enabled when reading printed infinite values (a
+security risk), and there is no accepted convention for printing/reading
+infinite values among Common Lisp implementations.  GBBopen addresses this
+issue by providing a dispatch macro <nobr><code>#@</code><i>infinity-kind</i></nobr> printed
+representation (such as <nobr><code>#@single-float-infinity</code></nobr> and
+<nobr><code>#@double-float-negative-infinity</code>).</nobr>
+
+</td></tr></table>
+
+<li class="changes"> Change find and filter-instance patterns from
+infix to prefix style; eliminate keyword pattern operators.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>The partially-infix pattern syntax used in GBB was inconsistent
+with Common Lisp style and complex to parse by users and GBB.  Using
+regular (non-keyword) symbols for pattern operators in the normal
+prefix position adds regularity (and Lisp-style beauty) to pattern
+elements.  All keyword pattern operators, with the exception of
+<code>:all</code>, have been eliminated.  The pattern <code>t</code>
+matches all unit instances whose dimension values overlap the
+dimensional extent of at least one space instance in the
+space-instances being searched. The pattern <code>:all</code> matches
+every unit instance on a space instance being searched, regardless of
+dimensional overlap.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Patterns in existing code will require updating to the new syntax.
+</td></tr></table>
+
+<li class="changes"> Make pattern-match operators dimension-type specific.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>In GBB, some pattern operators (for example, <code>:exact</code>) matched
+either ordered or enumerated dimension values, depending on the
+dimension type of the unit instance.  Although intended for
+convenience, the lack of stronger dimension typing of patterns often
+resulted in unintended retrieval behavior and limited the retrieval
+optimizations available to GBB.  By using strongly dimension-typed
+operators, retrieval patterns now have the same explicit
+dimensionality as unit and space instances, making the intended
+pattern semantics clear.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Patterns in existing code will require updating to the new
+operators.  Patterns using the same operator over multiple dimension
+types will require restructuring.
+</td></tr></table>
+
+<li class="changes"> Change the :label dimension-value type to
+<code>:element</code>, <code>:range</code> to <code>:interval</code>, and also
+support a new dimension-value type, <code>:mixed</code>.
+
+<table>
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>The use of <code>:label</code> to indicate an enumerated-dimension value was
+always a bit confusing to newcomers; <code>:element</code> is a bit more intuitive.
+The change from <code>:range</code> to <code>:interval</code> is more in keeping with
+mathematical terminology.  Support for <code>:mixed</code> allows a unit class to
+have values in a dimension that can be either a point or an interval
+(a useful extension).
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Some dimension-value-type specifications will need renaming in
+existing code.
+</td></tr></table>
+
+<!--
+<li class="changes">Reduce support of blackboard/space-paths in favor
+of space instances.
+
+<table >
+<tbody class="rationale">
+<tr><td valign="top">Rationale:</td>
+
+<td>GBB supported widespread use of blackboard/space-path
+representations.  Although occasionally convenient, excessive
+conversion of path lists to space instances was often the result.  In
+GBBopen, some entities accept only a space instance or list of space
+instances. The functions find-space-instance-by-name and
+find-space-instances-by-path provide explicit conversion, when
+required.
+
+</td></tr><tr><td valign="top">Downside:</td>
+<td>Minimal for most users.  
+</td></tr></table>
+-->
+
+</ul>
+
+<footer>
+Last updated: August 4, 2013
+</footer>
+</body>
+</html>
